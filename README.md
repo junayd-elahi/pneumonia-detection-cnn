@@ -1,5 +1,7 @@
 # Pneumonia Detection from Chest X-Rays (CNN)
 
+Full write-up: [Pneumonia Detection from Chest X-Rays](https://junaydelahi.dev/projects/pneumonia-cnn.html), part of [Junayd Elahi's portfolio](https://junaydelahi.dev/).
+
 A convolutional neural network that classifies chest X-ray images as normal or
 pneumonia, built in PyTorch and evaluated against a logistic-regression
 baseline on the Kaggle chest X-ray dataset.
