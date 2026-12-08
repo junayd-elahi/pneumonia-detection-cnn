@@ -20,9 +20,24 @@ In a clinical-support framing this profile is deliberate: missing a pneumonia
 case is costlier than a false alarm, so high recall matters, but the model is
 not reliable enough for unaided clinical use without further work.
 
-All metrics (accuracy, precision, recall, F1, confusion matrix) are computed on
-the test set at runtime and printed at the end of the script. The full report
-is available on request.
+## Results
+
+On the 624-image test set:
+
+| Metric | Value |
+|---|---|
+| Accuracy | 0.737 |
+| Precision | 0.710 |
+| Recall | 0.979 |
+| F1 | 0.823 |
+
+| | Predicted normal | Predicted pneumonia |
+|---|---|---|
+| Actually normal (234) | 78 | 156 |
+| Actually pneumonia (390) | 8 | 382 |
+
+The script prints these metrics and the confusion matrix at the end of each
+run. Results vary slightly between runs because training is not seeded.
 
 ## Model
 
@@ -34,6 +49,11 @@ is available on request.
 - Evaluation: accuracy, precision, recall, F1 and a confusion matrix on the
   test split.
 
+## Running it
+
+```bash
+pip install -r requirements.txt
+```
 
 Download the dataset (see below) and place it in the project root as
 `chest_xray/`, then run:
