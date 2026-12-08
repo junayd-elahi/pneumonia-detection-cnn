@@ -1,0 +1,10 @@
+# Python
+__pycache__/
+.venv/
+.idea/
+
+# Dataset (see README)
+chest_xray/
+
+# Generated output
+accuracy_curve.png

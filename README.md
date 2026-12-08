@@ -34,6 +34,11 @@ is available on request.
 - Evaluation: accuracy, precision, recall, F1 and a confusion matrix on the
   test split.
 
+## Running it
+
+```bash
+pip install -r requirements.txt
+```
 
 Download the dataset (see below) and place it in the project root as
 `chest_xray/`, then run:
