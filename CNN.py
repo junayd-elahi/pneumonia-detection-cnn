@@ -61,6 +61,8 @@ optimizer = torch.optim.Adam(net.parameters(), lr=0.001)
 
 
 num_epochs = 5
+train_history = []
+val_history = []
 
 for epoch in range(num_epochs):
     net.train()
@@ -96,6 +98,8 @@ for epoch in range(num_epochs):
             val_correct += (predicted == labels).sum().item()
 
     val_acc = 100 * val_correct / val_total
+    train_history.append(train_acc)
+    val_history.append(val_acc)
 
     print(f"Epoch {epoch + 1}/{num_epochs}, "
           f"Loss: {running_loss:.3f}, "
@@ -125,15 +129,11 @@ print("Recall:", test_rec)
 print("F1 Score:", test_f1)
 print(test_cm)
 
-train_acc = [86.81, 93.62, 94.38, 95.71, 95.88]
-val_acc   = [81.25, 75.00, 62.50, 87.50, 68.75]
-
-
-epochs = range(1, len(train_acc) + 1)
+epochs = range(1, num_epochs + 1)
 
 fig, ax = plt.subplots()
-ax.plot(epochs, train_acc, marker='o', label='Training Accuracy')
-ax.plot(epochs, val_acc, marker='o', label='Validation Accuracy')
+ax.plot(epochs, train_history, marker='o', label='Training Accuracy')
+ax.plot(epochs, val_history, marker='o', label='Validation Accuracy')
 
 ax.set_xlabel('Epoch')
 ax.set_ylabel('Accuracy (%)')
